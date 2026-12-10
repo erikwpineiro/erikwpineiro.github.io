@@ -42,6 +42,12 @@ nav ul a:hover{color:var(--text)}
 @keyframes blink{50%{opacity:0}}
 .terminal-out{color:var(--text);margin-top:6px;min-height:1.6em}
 .terminal-out .dim{color:var(--muted)}
+h1.hero-name{font-size:clamp(3rem,10vw,6.5rem);font-weight:800;letter-spacing:-.03em;margin-top:48px;line-height:1.02}
+h1.hero-name .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),#3fb950,var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameDrift 9s ease-in-out infinite}
+@keyframes nameDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){h1.hero-name .grad{animation:none}}
+.hero-sub{font-size:clamp(1.25rem,3.2vw,1.9rem);font-weight:600;letter-spacing:-.01em;margin-top:20px;color:var(--muted);line-height:1.3}
+.hero-sub .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-top:40px;line-height:1.15}
 h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{color:var(--muted);font-size:1.1rem;margin-top:16px;max-width:560px}
@@ -108,8 +114,9 @@ footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font
       <div class="terminal-out" id="typed-out"><span class="dim">&gt; </span>Technical Support Leader</div>
     </div>
   </div>
-  <h1>Turning complex problems into <span class="grad">great customer experiences</span>.</h1>
-  <p class="tagline">I'm Erik — a technical support leader who builds teams, tools, and processes that make customers feel heard and engineers feel focused.</p>
+  <h1 class="hero-name">Erik <span class="grad">Pineiro</span></h1>
+  <h2 class="hero-sub">Turning complex problems into <span class="grad">great customer experiences</span>.</h2>
+  <p class="tagline">I build teams, tools, and processes that make customers feel heard and engineers feel focused.</p>
   <div class="hero-links">
     <a class="btn primary" href="https://www.linkedin.com/in/erik-pineiro/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/erikwpineiro" target="_blank" rel="noopener">GitHub</a>
