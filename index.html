@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Tech Builder & Leader</title>
+<meta name="description" content="Technical Support Manager at 1Password. Builder, leader, and problem-solver at the intersection of people and technology.">
+<style>
+  :root {
+    --bg: #0f1423;          /* deep navy — 1Password-adjacent */
+    --bg-soft: #171e33;
+    --ink: #e8ecf7;
+    --ink-dim: #9aa3bd;
+    --accent: #4f8cff;
+    --accent-soft: rgba(79,140,255,.15);
+    --card: #1c2440;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.6; overflow-x: hidden;
+  }
+  section { min-height: 100vh; display: flex; align-items: center; padding: 8vh 8vw; position: relative; }
+  h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); margin-bottom: 1.2rem; letter-spacing: -0.01em; }
+  .kicker { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; margin-bottom: 1rem; }
+  .dim { color: var(--ink-dim); }
+  .wrap { max-width: 900px; margin: 0 auto; width: 100%; }
+
+  /* ---- progress rail ---- */
+  nav#rail {
+    position: fixed; right: 1.4rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1.1rem; z-index: 10;
+  }
+  nav#rail a { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-dim); opacity: .35; transition: all .25s; display: block; }
+  nav#rail a.active { background: var(--accent); opacity: 1; transform: scale(1.4); }
+  @media (max-width: 720px) { nav#rail { display: none; } }
+
+  /* ---- beat 1: hero ---- */
+  #hero { flex-direction: column; justify-content: center; text-align: center; }
+  #hero .sub { margin-top: 1.4rem; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--ink-dim); max-width: 34rem; }
+  #scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); color: var(--ink-dim); font-size: .8rem; animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translate(-50%,0);} 50% { transform: translate(-50%,8px);} }
+  .glow {
+    position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; z-index: -1;
+  }
+
+  /* ---- beat 2: hook ---- */
+  #about { background: var(--bg-soft); }
+  #about p { font-size: clamp(1.15rem, 2.2vw, 1.5rem); max-width: 46rem; }
+
+  /* ---- beat 3: timeline ---- */
+  #timeline .wrap { max-width: 720px; }
+  .tl { position: relative; padding-left: 2.2rem; border-left: 2px solid var(--card); }
+  .tl-item { position: relative; margin-bottom: 3rem; opacity: 0; transform: translateY(30px); }
+  .tl-item::before {
+    content: ""; position: absolute; left: calc(-2.2rem - 7px); top: .45rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+  }
+  .tl-item h3 { font-size: 1.15rem; }
+  .tl-item .meta { color: var(--accent); font-size: .85rem; font-weight: 600; margin-bottom: .3rem; }
+  .tl-item p { color: var(--ink-dim); font-size: .95rem; }
+
+  /* ---- beat 4: skills ---- */
+  #skills { background: var(--bg-soft); }
+  .clusters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+  .cluster { background: var(--card); border-radius: var(--radius); padding: 1.5rem; opacity: 0; transform: translateY(24px); }
+  .cluster h3 { font-size: .95rem; color: var(--accent); margin-bottom: .7rem; }
+  .cluster ul { list-style: none; }
+  .cluster li { padding: .25rem 0; color: var(--ink-dim); font-size: .92rem; }
+  .plain { margin-top: 2rem; font-size: .8rem; color: var(--ink-dim); }
+
+  /* ---- beat 5: projects ---- */
+  .project { margin-bottom: 5rem; }
+  .project .shot {
+    background: linear-gradient(135deg, var(--card), var(--bg-soft));
+    border-radius: var(--radius); height: 42vh; display: flex; align-items: center;
+    justify-content: center; color: var(--ink-dim); border: 1px solid rgba(255,255,255,.06);
+  }
+  .project h3 { margin: 1rem 0 .3rem; }
+  .project p { color: var(--ink-dim); max-width: 40rem; }
+  .project a { color: var(--accent); text-decoration: none; font-size: .9rem; }
+
+  /* ---- beat 6: contact ---- */
+  #contact { text-align: center; background: var(--bg-soft); flex-direction: column; }
+  .links { display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+  .links a {
+    color: var(--ink); text-decoration: none; border: 1px solid var(--card);
+    padding: .7rem 1.4rem; border-radius: 999px; transition: all .25s; background: var(--card);
+  }
+  .links a:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  /* ---- no-JS / reduced motion fallback ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .tl-item, .cluster { opacity: 1 !important; transform: none !important; }
+    #scroll-hint { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="rail" aria-label="sections">
+  <a href="#hero" aria-label="Intro"></a>
+  <a href="#about" aria-label="About"></a>
+  <a href="#timeline" aria-label="Experience"></a>
+  <a href="#skills" aria-label="Skills"></a>
+  <a href="#projects" aria-label="Work"></a>
+  <a href="#contact" aria-label="Contact"></a>
+</nav>
+
+<!-- Beat 1: Cold open -->
+<section id="hero">
+  <div class="glow"></div>
+  <h1>Your Name</h1>
+  <p class="sub">Tech Builder &amp; Leader — I grow teams that keep the world&rsquo;s logins safe, and I build tools that make support better.</p>
+  <div id="scroll-hint">scroll ↓</div>
+</section>
+
+<!-- Beat 2: The hook -->
+<section id="about">
+  <div class="wrap">
+    <p class="kicker">Who I am</p>
+    <p class="reveal">Support teams don&rsquo;t just answer tickets — they&rsquo;re an engineering-adjacent product surface.
+    I&rsquo;ve built my career at the seam where <strong>people, process, and code</strong> meet: leading technical
+    support at 1Password, automating the busywork out of it, and shipping internal tooling that makes
+    thousands of customers&rsquo; lives easier.</p>
+  </div>
+</section>
+
+<!-- Beat 3: Experience timeline -->
+<section id="timeline">
+  <div class="wrap">
+    <p class="kicker">The journey</p>
+    <h2>Experience</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="meta">1Password · 20XX — present</div>
+        <h3>Technical Support Manager</h3>
+        <p>Lead a team solving complex technical problems for 1Password customers. [Add one quantified win: team size, CSAT, automation impact, etc.]</p>
+      </div>
+      <div class="tl-item">
+        <div class="meta">Previous Company · 20XX — 20XX</div>
+        <h3>Previous Role</h3>
+        <p>One line of impact. What did you build, fix, or lead?</p>
+      </div>
+      <div class="tl-item">
+        <div class="meta">Earlier · 20XX — 20XX</div>
+        <h3>Earlier Role</h3>
+        <p>Keep it to one line. The timeline is a trailer, not the movie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Beat 4: Skills -->
+<section id="skills">
+  <div class="wrap">
+    <p class="kicker">What I bring</p>
+    <h2>Skills</h2>
+    <div class="clusters">
+      <div class="cluster"><h3>Leadership</h3><ul><li>Team building & mentoring</li><li>Escalation management</li><li>Cross-functional programs</li></ul></div>
+      <div class="cluster"><h3>Building</h3><ul><li>Automation & scripting</li><li>Internal tooling</li><li>APIs & integrations</li></ul></div>
+      <div class="cluster"><h3>Domains</h3><ul><li>Identity & security</li><li>SaaS support ops</li><li>Customer advocacy</li></ul></div>
+    </div>
+    <p class="plain">Plain text: Leadership (team building, mentoring, escalations, cross-functional programs) · Building (automation, scripting, internal tooling, APIs) · Domains (identity & security, SaaS support ops, customer advocacy).</p>
+  </div>
+</section>
+
+<!-- Beat 5: Projects -->
+<section id="projects" style="display:block;">
+  <div class="wrap">
+    <p class="kicker">Proof of work</p>
+    <h2 style="padding-top:8vh;">Things I&rsquo;ve built</h2>
+    <div class="project">
+      <div class="shot">[ project screenshot ]</div>
+      <h3>Project One</h3>
+      <p>What it does and why it matters. One or two sentences max.</p>
+      <a href="#">View →</a>
+    </div>
+    <div class="project">
+      <div class="shot">[ project screenshot ]</div>
+      <h3>Project Two</h3>
+      <p>Side projects, talks, open source — anything that shows the builder side.</p>
+      <a href="#">View →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Beat 6: Landing -->
+<section id="contact">
+  <div class="wrap">
+    <p class="kicker">The last frame</p>
+    <h2>Let&rsquo;s talk.</h2>
+    <p class="dim">Open to conversations about support leadership, tooling, and building things.</p>
+    <div class="links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="https://www.linkedin.com/in/yourprofile">LinkedIn</a>
+      <a href="https://github.com/yourusername">GitHub</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Beat 2: paragraph fades in as it enters
+    gsap.from("#about .reveal", {
+      opacity: 0, y: 40, duration: 1,
+      scrollTrigger: { trigger: "#about", start: "top 70%" }
+    });
+
+    // Beat 3: timeline items slide in one by one
+    document.querySelectorAll(".tl-item").forEach((el) => {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.8, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 85%" }
+      });
+    });
+
+    // Beat 4: skill clusters assemble
+    document.querySelectorAll(".cluster").forEach((el, i) => {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.7, delay: i * 0.12, ease: "power2.out",
+        scrollTrigger: { trigger: "#skills", start: "top 65%" }
+      });
+    });
+
+    // Beat 5: project screenshots get a gentle scrub-zoom
+    document.querySelectorAll(".project .shot").forEach((el) => {
+      gsap.fromTo(el, { scale: 0.92 }, {
+        scale: 1, ease: "none",
+        scrollTrigger: { trigger: el, start: "top 90%", end: "top 40%", scrub: true }
+      });
+    });
+  } else {
+    // reduced motion: everything visible immediately
+    document.querySelectorAll(".tl-item, .cluster").forEach((el) => {
+      el.style.opacity = 1; el.style.transform = "none";
+    });
+  }
+
+  // Progress rail highlighting
+  const sections = [...document.querySelectorAll("section")];
+  const dots = [...document.querySelectorAll("#rail a")];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        dots.forEach((d) => d.classList.toggle("active", d.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach((s) => io.observe(s));
+</script>
+</body>
+</html>
