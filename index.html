@@ -3,264 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Name — Tech Builder & Leader</title>
-<meta name="description" content="Technical Support Manager at 1Password. Builder, leader, and problem-solver at the intersection of people and technology.">
+<title>Erik Pineiro — Technical Support Leader</title>
+<meta name="description" content="Erik Pineiro — Technical Support Manager at 1Password. I build and lead teams that turn complex problems into great customer experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0f1423;          /* deep navy — 1Password-adjacent */
-    --bg-soft: #171e33;
-    --ink: #e8ecf7;
-    --ink-dim: #9aa3bd;
-    --accent: #4f8cff;
-    --accent-soft: rgba(79,140,255,.15);
-    --card: #1c2440;
-    --radius: 14px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    line-height: 1.6; overflow-x: hidden;
-  }
-  section { min-height: 100vh; display: flex; align-items: center; padding: 8vh 8vw; position: relative; }
-  h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.05; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); margin-bottom: 1.2rem; letter-spacing: -0.01em; }
-  .kicker { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; margin-bottom: 1rem; }
-  .dim { color: var(--ink-dim); }
-  .wrap { max-width: 900px; margin: 0 auto; width: 100%; }
-
-  /* ---- progress rail ---- */
-  nav#rail {
-    position: fixed; right: 1.4rem; top: 50%; transform: translateY(-50%);
-    display: flex; flex-direction: column; gap: 1.1rem; z-index: 10;
-  }
-  nav#rail a { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-dim); opacity: .35; transition: all .25s; display: block; }
-  nav#rail a.active { background: var(--accent); opacity: 1; transform: scale(1.4); }
-  @media (max-width: 720px) { nav#rail { display: none; } }
-
-  /* ---- beat 1: hero ---- */
-  #hero { flex-direction: column; justify-content: center; text-align: center; }
-  #hero .sub { margin-top: 1.4rem; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--ink-dim); max-width: 34rem; }
-  #scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); color: var(--ink-dim); font-size: .8rem; animation: bob 2s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform: translate(-50%,0);} 50% { transform: translate(-50%,8px);} }
-  .glow {
-    position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
-    background: radial-gradient(circle, var(--accent-soft), transparent 65%);
-    top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; z-index: -1;
-  }
-
-  /* ---- beat 2: hook ---- */
-  #about { background: var(--bg-soft); }
-  #about p { font-size: clamp(1.15rem, 2.2vw, 1.5rem); max-width: 46rem; }
-
-  /* ---- beat 3: timeline ---- */
-  #timeline .wrap { max-width: 720px; }
-  .tl { position: relative; padding-left: 2.2rem; border-left: 2px solid var(--card); }
-  .tl-item { position: relative; margin-bottom: 3rem; opacity: 0; transform: translateY(30px); }
-  .tl-item::before {
-    content: ""; position: absolute; left: calc(-2.2rem - 7px); top: .45rem;
-    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
-  }
-  .tl-item h3 { font-size: 1.15rem; }
-  .tl-item .meta { color: var(--accent); font-size: .85rem; font-weight: 600; margin-bottom: .3rem; }
-  .tl-item p { color: var(--ink-dim); font-size: .95rem; }
-
-  /* ---- beat 4: skills ---- */
-  #skills { background: var(--bg-soft); }
-  .clusters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
-  .cluster { background: var(--card); border-radius: var(--radius); padding: 1.5rem; opacity: 0; transform: translateY(24px); }
-  .cluster h3 { font-size: .95rem; color: var(--accent); margin-bottom: .7rem; }
-  .cluster ul { list-style: none; }
-  .cluster li { padding: .25rem 0; color: var(--ink-dim); font-size: .92rem; }
-  .plain { margin-top: 2rem; font-size: .8rem; color: var(--ink-dim); }
-
-  /* ---- beat 5: projects ---- */
-  .project { margin-bottom: 5rem; }
-  .project .shot {
-    background: linear-gradient(135deg, var(--card), var(--bg-soft));
-    border-radius: var(--radius); height: 42vh; display: flex; align-items: center;
-    justify-content: center; color: var(--ink-dim); border: 1px solid rgba(255,255,255,.06);
-  }
-  .project h3 { margin: 1rem 0 .3rem; }
-  .project p { color: var(--ink-dim); max-width: 40rem; }
-  .project a { color: var(--accent); text-decoration: none; font-size: .9rem; }
-
-  /* ---- beat 6: contact ---- */
-  #contact { text-align: center; background: var(--bg-soft); flex-direction: column; }
-  .links { display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
-  .links a {
-    color: var(--ink); text-decoration: none; border: 1px solid var(--card);
-    padding: .7rem 1.4rem; border-radius: 999px; transition: all .25s; background: var(--card);
-  }
-  .links a:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-  /* ---- no-JS / reduced motion fallback ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .tl-item, .cluster { opacity: 1 !important; transform: none !important; }
-    #scroll-hint { animation: none; }
-    html { scroll-behavior: auto; }
-  }
+:root{
+  --bg:#0d1117; --bg-soft:#161b22; --border:#21262d;
+  --text:#e6edf3; --muted:#8b949e;
+  --accent:#3fb950; --accent2:#58a6ff;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:var(--accent2);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:var(--mono);font-size:.9rem;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none}
+nav ul a{color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+/* hero */
+.hero{padding:96px 0 72px}
+.terminal{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;max-width:640px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.terminal-bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.terminal-body{padding:20px;font-family:var(--mono);font-size:clamp(.95rem,2.5vw,1.15rem)}
+.terminal-body .prompt{color:var(--accent)}
+.terminal-body .cmd{color:var(--text)}
+.cursor{display:inline-block;width:9px;height:1.2em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.terminal-out{color:var(--text);margin-top:6px;min-height:1.6em}
+.terminal-out .dim{color:var(--muted)}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-top:40px;line-height:1.15}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--muted);font-size:1.1rem;margin-top:16px;max-width:560px}
+.hero-links{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--border);color:var(--text);background:var(--bg-soft);transition:transform .15s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#0d1117}
+.btn.primary:hover{filter:brightness(1.1)}
+/* sections */
+section{padding:72px 0}
+h2{font-size:1.6rem;font-weight:800;margin-bottom:8px}
+h2::before{content:'# ';color:var(--accent);font-family:var(--mono)}
+.section-sub{color:var(--muted);margin-bottom:40px}
+/* about */
+.about-card{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:32px;font-size:1.05rem}
+.about-card p+p{margin-top:16px}
+/* timeline */
+.timeline{position:relative;padding-left:28px;border-left:2px solid var(--border)}
+.tl-item{position:relative;padding-bottom:40px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-35px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-item.current::before{background:var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--bg),0 0 0 4px rgba(88,166,255,.4)}50%{box-shadow:0 0 0 4px var(--bg),0 0 0 10px rgba(88,166,255,0)}}
+.tl-when{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.tl-role{font-size:1.15rem;font-weight:700;margin-top:4px}
+.tl-co{color:var(--accent2);font-weight:600}
+.tl-desc{color:var(--muted);margin-top:6px;max-width:560px}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact-card{display:block;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:24px;transition:transform .15s,border-color .2s}
+.contact-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.contact-card .label{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.contact-card .value{font-weight:700;color:var(--text);margin-top:4px}
+footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-family:var(--mono);font-size:.85rem;text-align:center}
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .cursor{animation:none}
+  .tl-item.current::before{animation:none}
+}
+@media (max-width:600px){.hero{padding:64px 0 48px}section{padding:56px 0}}
 </style>
 </head>
 <body>
-
-<nav id="rail" aria-label="sections">
-  <a href="#hero" aria-label="Intro"></a>
-  <a href="#about" aria-label="About"></a>
-  <a href="#timeline" aria-label="Experience"></a>
-  <a href="#skills" aria-label="Skills"></a>
-  <a href="#projects" aria-label="Work"></a>
-  <a href="#contact" aria-label="Contact"></a>
+<nav>
+  <div class="wrap">
+    <a class="nav-logo" href="#top"><span>~</span> erik@pineiro $</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- Beat 1: Cold open -->
-<section id="hero">
-  <div class="glow"></div>
-  <h1>Your Name</h1>
-  <p class="sub">Tech Builder &amp; Leader — I grow teams that keep the world&rsquo;s logins safe, and I build tools that make support better.</p>
-  <div id="scroll-hint">scroll ↓</div>
-</section>
-
-<!-- Beat 2: The hook -->
-<section id="about">
-  <div class="wrap">
-    <p class="kicker">Who I am</p>
-    <p class="reveal">Support teams don&rsquo;t just answer tickets — they&rsquo;re an engineering-adjacent product surface.
-    I&rsquo;ve built my career at the seam where <strong>people, process, and code</strong> meet: leading technical
-    support at 1Password, automating the busywork out of it, and shipping internal tooling that makes
-    thousands of customers&rsquo; lives easier.</p>
+<header class="hero wrap" id="top">
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="terminal-body">
+      <div><span class="prompt">$</span> <span class="cmd" id="typed"></span><span class="cursor"></span></div>
+      <div class="terminal-out" id="typed-out"><span class="dim">&gt; </span>Technical Support Leader</div>
+    </div>
   </div>
-</section>
+  <h1>Turning complex problems into <span class="grad">great customer experiences</span>.</h1>
+  <p class="tagline">I'm Erik — a technical support leader who builds teams, tools, and processes that make customers feel heard and engineers feel focused.</p>
+  <div class="hero-links">
+    <a class="btn primary" href="https://www.linkedin.com/in/erik-pineiro/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/erikwpineiro" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="#career">View career →</a>
+  </div>
+</header>
 
-<!-- Beat 3: Experience timeline -->
-<section id="timeline">
-  <div class="wrap">
-    <p class="kicker">The journey</p>
-    <h2>Experience</h2>
-    <div class="tl">
-      <div class="tl-item">
-        <div class="meta">1Password · 20XX — present</div>
-        <h3>Technical Support Manager</h3>
-        <p>Lead a team solving complex technical problems for 1Password customers. [Add one quantified win: team size, CSAT, automation impact, etc.]</p>
+<main class="wrap">
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <p class="section-sub">// cat about.md</p>
+    <div class="about-card">
+      <p>I lead technical support at <strong>1Password</strong>, where I help customers succeed with one of the world's most widely used password managers. My work sits at the intersection of people, process, and technology — coaching support teams, partnering with engineering, and finding ways to make security products feel simple.</p>
+      <p>Before management, I spent years in hands-on technical roles, from enterprise IT to building integrations for network infrastructure. That background keeps me grounded: I can dig into a customer's tricky issue myself, and I earn the trust of the engineers my teams work with.</p>
+    </div>
+  </section>
+
+  <section id="career" class="reveal">
+    <h2>Career</h2>
+    <p class="section-sub">// git log --oneline career</p>
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-when">2022 — PRESENT</div>
+        <div class="tl-role">Technical Support Manager · <span class="tl-co">1Password</span></div>
+        <p class="tl-desc">Leading a technical support team that helps millions of users and businesses get the most out of 1Password — while building the processes and tooling that keep support fast, empathetic, and scalable.</p>
       </div>
       <div class="tl-item">
-        <div class="meta">Previous Company · 20XX — 20XX</div>
-        <h3>Previous Role</h3>
-        <p>One line of impact. What did you build, fix, or lead?</p>
+        <div class="tl-when">2019 — 2022</div>
+        <div class="tl-role">Integration Engineer · <span class="tl-co">BlueCat Networks</span></div>
+        <p class="tl-desc">Built integrations between BlueCat's DNS/DHCP/IPAM platform and the tools enterprises run on, bridging product and customer environments in complex network infrastructures.</p>
       </div>
       <div class="tl-item">
-        <div class="meta">Earlier · 20XX — 20XX</div>
-        <h3>Earlier Role</h3>
-        <p>Keep it to one line. The timeline is a trailer, not the movie.</p>
+        <div class="tl-when">2016 — 2019</div>
+        <div class="tl-role">Information Technology Specialist · <span class="tl-co">SQL Power</span></div>
+        <p class="tl-desc">Where it began: hands-on IT operations and support at a data-integration company — the years that taught me how much a responsive, knowledgeable support team matters.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Beat 4: Skills -->
-<section id="skills">
-  <div class="wrap">
-    <p class="kicker">What I bring</p>
-    <h2>Skills</h2>
-    <div class="clusters">
-      <div class="cluster"><h3>Leadership</h3><ul><li>Team building & mentoring</li><li>Escalation management</li><li>Cross-functional programs</li></ul></div>
-      <div class="cluster"><h3>Building</h3><ul><li>Automation & scripting</li><li>Internal tooling</li><li>APIs & integrations</li></ul></div>
-      <div class="cluster"><h3>Domains</h3><ul><li>Identity & security</li><li>SaaS support ops</li><li>Customer advocacy</li></ul></div>
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p class="section-sub">// ping erik</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://www.linkedin.com/in/erik-pineiro/" target="_blank" rel="noopener">
+        <div class="label">--linkedin</div>
+        <div class="value">linkedin.com/in/erik-pineiro</div>
+      </a>
+      <a class="contact-card" href="https://github.com/erikwpineiro" target="_blank" rel="noopener">
+        <div class="label">--github</div>
+        <div class="value">github.com/erikwpineiro</div>
+      </a>
     </div>
-    <p class="plain">Plain text: Leadership (team building, mentoring, escalations, cross-functional programs) · Building (automation, scripting, internal tooling, APIs) · Domains (identity & security, SaaS support ops, customer advocacy).</p>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- Beat 5: Projects -->
-<section id="projects" style="display:block;">
-  <div class="wrap">
-    <p class="kicker">Proof of work</p>
-    <h2 style="padding-top:8vh;">Things I&rsquo;ve built</h2>
-    <div class="project">
-      <div class="shot">[ project screenshot ]</div>
-      <h3>Project One</h3>
-      <p>What it does and why it matters. One or two sentences max.</p>
-      <a href="#">View →</a>
-    </div>
-    <div class="project">
-      <div class="shot">[ project screenshot ]</div>
-      <h3>Project Two</h3>
-      <p>Side projects, talks, open source — anything that shows the builder side.</p>
-      <a href="#">View →</a>
-    </div>
-  </div>
-</section>
-
-<!-- Beat 6: Landing -->
-<section id="contact">
-  <div class="wrap">
-    <p class="kicker">The last frame</p>
-    <h2>Let&rsquo;s talk.</h2>
-    <p class="dim">Open to conversations about support leadership, tooling, and building things.</p>
-    <div class="links">
-      <a href="mailto:you@example.com">Email</a>
-      <a href="https://www.linkedin.com/in/yourprofile">LinkedIn</a>
-      <a href="https://github.com/yourusername">GitHub</a>
-      <a href="resume.pdf">Resume (PDF)</a>
-    </div>
-  </div>
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<footer>
+  <div class="wrap">© 2026 Erik Pineiro · exit 0</div>
+</footer>
 <script>
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Beat 2: paragraph fades in as it enters
-    gsap.from("#about .reveal", {
-      opacity: 0, y: 40, duration: 1,
-      scrollTrigger: { trigger: "#about", start: "top 70%" }
-    });
-
-    // Beat 3: timeline items slide in one by one
-    document.querySelectorAll(".tl-item").forEach((el) => {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 0.8, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 85%" }
-      });
-    });
-
-    // Beat 4: skill clusters assemble
-    document.querySelectorAll(".cluster").forEach((el, i) => {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 0.7, delay: i * 0.12, ease: "power2.out",
-        scrollTrigger: { trigger: "#skills", start: "top 65%" }
-      });
-    });
-
-    // Beat 5: project screenshots get a gentle scrub-zoom
-    document.querySelectorAll(".project .shot").forEach((el) => {
-      gsap.fromTo(el, { scale: 0.92 }, {
-        scale: 1, ease: "none",
-        scrollTrigger: { trigger: el, start: "top 90%", end: "top 40%", scrub: true }
-      });
-    });
-  } else {
-    // reduced motion: everything visible immediately
-    document.querySelectorAll(".tl-item, .cluster").forEach((el) => {
-      el.style.opacity = 1; el.style.transform = "none";
-    });
-  }
-
-  // Progress rail highlighting
-  const sections = [...document.querySelectorAll("section")];
-  const dots = [...document.querySelectorAll("#rail a")];
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        dots.forEach((d) => d.classList.toggle("active", d.getAttribute("href") === "#" + e.target.id));
+  // Terminal typing effect: "$ whoami" -> "Technical Support Leader"
+  (function () {
+    const typed = document.getElementById('typed');
+    const out = document.getElementById('typed-out');
+    const text = 'whoami';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      typed.textContent = text;
+      out.style.opacity = 1;
+      return;
+    }
+    let i = 0;
+    (function type() {
+      if (i <= text.length) {
+        typed.textContent = text.slice(0, i++);
+        setTimeout(type, 90);
+      } else {
+        setTimeout(function () { out.style.opacity = 1; }, 300);
       }
-    });
-  }, { threshold: 0.5 });
-  sections.forEach((s) => io.observe(s));
+    })();
+  })();
+
+  // Scroll-reveal animations
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  })();
 </script>
 </body>
 </html>
