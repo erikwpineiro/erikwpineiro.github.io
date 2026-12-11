@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erik Pineiro — Technical Support Leader</title>
+<meta name="description" content="Erik Pineiro — Technical Support Manager at 1Password. I build and lead teams that turn complex problems into great customer experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117; --bg-soft:#161b22; --border:#21262d;
+  --text:#e6edf3; --muted:#8b949e;
+  --accent:#3fb950; --accent2:#58a6ff;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:var(--accent2);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:var(--mono);font-size:.9rem;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+nav ul{display:flex;gap:24px;list-style:none}
+nav ul a{color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+/* hero */
+.hero{padding:96px 0 72px}
+.terminal{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;max-width:640px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.terminal-bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.terminal-body{padding:20px;font-family:var(--mono);font-size:clamp(.95rem,2.5vw,1.15rem)}
+.terminal-body .prompt{color:var(--accent)}
+.terminal-body .cmd{color:var(--text)}
+.cursor{display:inline-block;width:9px;height:1.2em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.terminal-out{color:var(--text);margin-top:6px;min-height:1.6em}
+.terminal-out .dim{color:var(--muted)}
+h1.hero-name{font-size:clamp(3rem,10vw,6.5rem);font-weight:800;letter-spacing:-.03em;margin-top:48px;line-height:1.02}
+h1.hero-name .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),#3fb950,var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameDrift 9s ease-in-out infinite}
+@keyframes nameDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){h1.hero-name .grad{animation:none}}
+.hero-sub{font-size:clamp(1.25rem,3.2vw,1.9rem);font-weight:600;letter-spacing:-.01em;margin-top:20px;color:var(--muted);line-height:1.3}
+.hero-sub .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-top:40px;line-height:1.15}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--muted);font-size:1.1rem;margin-top:16px;max-width:560px}
+.hero-links{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--border);color:var(--text);background:var(--bg-soft);transition:transform .15s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#0d1117}
+.btn.primary:hover{filter:brightness(1.1)}
+/* sections */
+section{padding:72px 0}
+h2{font-size:1.6rem;font-weight:800;margin-bottom:8px}
+h2::before{content:'# ';color:var(--accent);font-family:var(--mono)}
+.section-sub{color:var(--muted);margin-bottom:40px}
+/* about */
+.about-card{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:32px;font-size:1.05rem}
+.about-card p+p{margin-top:16px}
+/* timeline */
+.timeline{position:relative;padding-left:28px;border-left:2px solid var(--border)}
+.tl-item{position:relative;padding-bottom:40px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-35px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-item.current::before{background:var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--bg),0 0 0 4px rgba(88,166,255,.4)}50%{box-shadow:0 0 0 4px var(--bg),0 0 0 10px rgba(88,166,255,0)}}
+.tl-when{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.tl-role{font-size:1.15rem;font-weight:700;margin-top:4px}
+.tl-co{color:var(--accent2);font-weight:600}
+.tl-desc{color:var(--muted);margin-top:6px;max-width:560px}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact-card{display:block;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:24px;transition:transform .15s,border-color .2s}
+.contact-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.contact-card .label{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.contact-card .value{font-weight:700;color:var(--text);margin-top:4px}
+footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-family:var(--mono);font-size:.85rem;text-align:center}
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .cursor{animation:none}
+  .tl-item.current::before{animation:none}
+}
+@media (max-width:600px){.hero{padding:64px 0 48px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="nav-logo" href="#top"><span>~</span> erik@pineiro $</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="terminal-body">
+      <div><span class="prompt">$</span> <span class="cmd" id="typed"></span><span class="cursor"></span></div>
+      <div class="terminal-out" id="typed-out"><span class="dim">&gt; </span>Technical Support Leader</div>
+    </div>
+  </div>
+  <h1 class="hero-name">Erik <span class="grad">Pineiro</span></h1>
+  <h2 class="hero-sub">Turning complex problems into <span class="grad">great customer experiences</span>.</h2>
+  <p class="tagline">I build teams, tools, and processes that make customers feel heard and engineers feel focused.</p>
+  <div class="hero-links">
+    <a class="btn primary" href="https://www.linkedin.com/in/erik-pineiro/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/erikwpineiro" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="#career">View career →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <p class="section-sub">// cat about.md</p>
+    <div class="about-card">
+      <p>TBD</p>
+    </div>
+  </section>
+
+  <section id="career" class="reveal">
+    <h2>Career</h2>
+    <p class="section-sub">// git log --oneline career</p>
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-when">2022 — PRESENT</div>
+        <div class="tl-role">Technical Support Manager · <span class="tl-co">1Password</span></div>
+        <p class="tl-desc">Leading a technical support team that helps millions of users and businesses get the most out of 1Password — while building the processes and tooling that keep support fast, empathetic, and scalable.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2019 — 2022</div>
+        <div class="tl-role">Integration Engineer · <span class="tl-co">BlueCat Networks</span></div>
+        <p class="tl-desc">Built integrations between BlueCat's DNS/DHCP/IPAM platform and the tools enterprises run on, bridging product and customer environments in complex network infrastructures.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2016 — 2019</div>
+        <div class="tl-role">Information Technology Specialist · <span class="tl-co">SQL Power</span></div>
+        <p class="tl-desc">Where it began: hands-on IT operations and support at a data-integration company — the years that taught me how much a responsive, knowledgeable support team matters.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p class="section-sub">// ping erik</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="https://www.linkedin.com/in/erik-pineiro/" target="_blank" rel="noopener">
+        <div class="label">--linkedin</div>
+        <div class="value">linkedin.com/in/erik-pineiro</div>
+      </a>
+      <a class="contact-card" href="https://github.com/erikwpineiro" target="_blank" rel="noopener">
+        <div class="label">--github</div>
+        <div class="value">github.com/erikwpineiro</div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Erik Pineiro · exit 0</div>
+</footer>
+<script>
+  // Terminal typing effect: "$ whoami" -> "Technical Support Leader"
+  (function () {
+    const typed = document.getElementById('typed');
+    const out = document.getElementById('typed-out');
+    const text = 'whoami';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      typed.textContent = text;
+      out.style.opacity = 1;
+      return;
+    }
+    let i = 0;
+    (function type() {
+      if (i <= text.length) {
+        typed.textContent = text.slice(0, i++);
+        setTimeout(type, 90);
+      } else {
+        setTimeout(function () { out.style.opacity = 1; }, 300);
+      }
+    })();
+  })();
+
+  // Scroll-reveal animations
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+</body>
+</html>
