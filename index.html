@@ -5,12 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Loading…</title>
 <meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <!-- Style is swappable: point this <link> at any stylesheet and the page re-themes.
      All content lives in content.json — no need to touch this file. -->
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-  <div id="site"><!-- app.js renders the page from content.json --></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <header id="site-nav">
+    <a class="nav-name" href="#top"></a>
+    <nav class="nav-links" aria-label="Main"></nav>
+  </header>
+
+  <main id="site">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="hero-cmd" data-anim><span class="prompt" id="hero-prompt"></span> <span id="hero-cmd"></span></p>
+        <h1 class="hero-name" data-anim></h1>
+        <p class="hero-role" data-anim><span class="arrow">➜</span> <span id="hero-role"></span><span class="caret" id="hero-caret"></span></p>
+        <p class="hero-sub" data-anim></p>
+        <p class="hero-tagline" data-anim></p>
+        <div class="hero-buttons" data-anim></div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to about">
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <div id="sections"><!-- app.js renders about / career / contact from content.json --></div>
+
+    <footer class="footer"><p id="footer-text"></p></footer>
+  </main>
+
   <noscript>
     <div class="noscript-note">
       <p>This site renders with JavaScript. Please enable it, or find me at
@@ -18,6 +53,5 @@
       <a href="https://github.com/erikwpineiro">GitHub</a>.</p>
     </div>
   </noscript>
-  <script src="app.js"></script>
 </body>
 </html>
