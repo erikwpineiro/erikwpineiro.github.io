@@ -111,23 +111,19 @@
   career.id = "career";
   wrap.appendChild(career);
 
-  // Contact
+  // Contact — single LinkedIn CTA. Carries .no-anim so the scroll-reveal
+  // system never hides it: it must always be visible.
   const contact = el("section", "section", '<div class="section-head">' +
     '<span class="kicker">' + esc(c.contact.sub) + "</span>" +
     "<h2>" + esc(c.contact.title) + "</h2></div>");
-  const grid = el("div", "contact-grid");
-  c.contact.items.forEach((item) => {
-    const a = el("a", "contact-card");
-    a.href = item.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.innerHTML =
-      '<div class="contact-label">' + esc(item.label) + "</div>" +
-      '<div class="contact-value">' + esc(item.value) +
-      '<span class="arrow-ext">\u2197</span></div>';
-    grid.appendChild(a);
-  });
-  contact.appendChild(grid);
+  const cta = el("div", "contact-cta no-anim");
+  const a = el("a", "btn primary contact-btn",
+    esc(c.contact.cta.label) + ' <span class="arrow-ext">\u2197</span>');
+  a.href = c.contact.cta.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  cta.appendChild(a);
+  contact.appendChild(cta);
   contact.id = "contact";
   wrap.appendChild(contact);
 
@@ -265,6 +261,7 @@
       });
 
       rest.forEach((node) => {
+        if (node.classList.contains("no-anim")) return;   // always visible
         gsap.set(node, { y: 34, opacity: 0 });
         gsap.to(node, {
           y: 0, opacity: 1, duration: 0.8, ease: "power3.out",

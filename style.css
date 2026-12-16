@@ -365,34 +365,10 @@ body {
 
 /* ---------- Contact ---------- */
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-}
-.contact-card {
-  display: block;
-  text-decoration: none;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.3rem 1.5rem;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease, background 0.25s ease;
-}
-.contact-card:hover {
-  transform: translateY(-4px);
-  background: var(--panel-strong);
-  border-color: rgba(88, 166, 255, 0.4);
-  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45), 0 0 24px var(--glow);
-}
-.contact-label {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--green);
-}
-.contact-value { color: var(--text); font-weight: 600; font-size: 1rem; margin-top: 0.3rem; }
-.contact-card .arrow-ext { color: var(--muted); margin-left: 0.3rem; transition: color 0.2s, transform 0.2s; display: inline-block; }
-.contact-card:hover .arrow-ext { color: var(--blue); transform: translate(2px, -2px); }
+.contact-cta { text-align: center; padding: 0.5rem 0 0.25rem; }
+.contact-btn { font-size: 1.05rem; padding: 0.95rem 1.8rem; }
+.contact-btn .arrow-ext { display: inline-block; margin-left: 0.35rem; transition: transform 0.2s ease; }
+.contact-btn:hover .arrow-ext { transform: translate(2px, -2px); }
 
 /* ---------- Footer & misc ---------- */
 

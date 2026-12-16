@@ -88,17 +88,9 @@
   "contact": {
     "title": "Contact",
     "sub": "// ping erik",
-    "items": [
-      {
-        "label": "--linkedin",
-        "value": "linkedin.com/in/erik-pineiro",
-        "url": "https://www.linkedin.com/in/erik-pineiro/"
-      },
-      {
-        "label": "--github",
-        "value": "github.com/erikwpineiro",
-        "url": "https://github.com/erikwpineiro"
-      }
-    ]
+    "cta": {
+      "label": "Connect on LinkedIn",
+      "url": "https://www.linkedin.com/in/erik-pineiro/"
+    }
   }
 }
