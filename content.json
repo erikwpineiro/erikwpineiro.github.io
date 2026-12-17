@@ -1,96 +1,71 @@
 {
   "meta": {
-    "title": "Erik Pineiro \u2014 Technical Support Leader",
-    "description": "Erik Pineiro \u2014 Technical Support Manager at 1Password. I build and lead teams that turn complex problems into great customer experiences.",
-    "footer": "\u00a9 2026 Erik Pineiro \u00b7 exit 0"
+    "title": "Erik Pineiro",
+    "description": "Erik Pineiro — Technical Support Manager at 1Password. Step into the room."
   },
-  "identity": {
-    "nameFirst": "Erik",
-    "nameLast": "Pineiro",
-    "promptUser": "erik",
-    "promptHost": "pineiro"
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "About",
-        "href": "#about"
-      },
-      {
-        "label": "Career",
-        "href": "#career"
-      },
-      {
-        "label": "Contact",
-        "href": "#contact"
-      }
-    ]
-  },
-  "hero": {
-    "terminalCmd": "whoami",
-    "terminalOutput": "Technical Support Leader",
-    "subtitleBefore": "Turning complex problems into ",
-    "subtitleHighlight": "great customer experiences",
-    "subtitleAfter": ".",
-    "tagline": "I build teams, tools, and processes that make customers feel heard and engineers feel focused.",
-    "buttons": [
-      {
-        "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/erik-pineiro/",
-        "primary": true
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/erikwpineiro",
-        "primary": false
-      },
-      {
-        "label": "View career \u2192",
-        "url": "#career",
-        "primary": false
-      }
-    ]
-  },
-  "about": {
-    "title": "About",
-    "sub": "// cat about.md",
-    "body": [
-      "TBD"
-    ]
-  },
-  "career": {
-    "title": "Career",
-    "sub": "// git log --oneline career",
-    "items": [
-      {
-        "when": "2022 \u2014 PRESENT",
-        "role": "Technical Support Manager",
-        "company": "1Password",
-        "current": true,
-        "desc": "Leading a technical support team that helps millions of users and businesses get the most out of 1Password \u2014 while building the processes and tooling that keep support fast, empathetic, and scalable."
-      },
-      {
-        "when": "2019 \u2014 2022",
-        "role": "Integration Engineer",
-        "company": "BlueCat Networks",
-        "current": false,
-        "desc": "Built integrations between BlueCat's DNS/DHCP/IPAM platform and the tools enterprises run on, bridging product and customer environments in complex network infrastructures."
-      },
-      {
-        "when": "2016 \u2014 2019",
-        "role": "Information Technology Specialist",
-        "company": "SQL Power",
-        "current": false,
-        "desc": "Where it began: hands-on IT operations and support at a data-integration company \u2014 the years that taught me how much a responsive, knowledgeable support team matters."
-      }
-    ]
-  },
-  "contact": {
-    "title": "Contact",
-    "sub": "// ping erik",
-    "cta": {
-      "label": "Connect on LinkedIn",
-      "url": "https://www.linkedin.com/in/erik-pineiro/"
+  "identity": { "name": "Erik Pineiro" },
+  "sections": {
+    "about": {
+      "label": "About Me",
+      "title": "About Me",
+      "sub": "// whoami",
+      "body": [
+        "Technical Support Manager at 1Password. I build teams, tools, and processes that make customers feel heard and engineers feel focused.",
+        "(Placeholder bio — edit me in content.json.)"
+      ]
+    },
+    "career": {
+      "label": "Career",
+      "title": "Career",
+      "sub": "// git log --oneline career",
+      "items": [
+        {
+          "when": "2022 — PRESENT",
+          "title": "Technical Support Manager · 1Password",
+          "desc": "Leading a technical support team that helps millions of users and businesses get the most out of 1Password — while building the processes and tooling that keep support fast, empathetic, and scalable."
+        },
+        {
+          "when": "2019 — 2022",
+          "title": "Integration Engineer · BlueCat Networks",
+          "desc": "Built integrations between BlueCat's DNS/DHCP/IPAM platform and the tools enterprises run on, bridging product and customer environments in complex network infrastructures."
+        },
+        {
+          "when": "2016 — 2019",
+          "title": "Information Technology Specialist · SQL Power",
+          "desc": "Where it began: hands-on IT operations and support at a data-integration company — the years that taught me how much a responsive, knowledgeable support team matters."
+        }
+      ]
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Contact",
+      "sub": "// ping erik",
+      "body": ["The phone rings for a reason."],
+      "cta": { "label": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/erik-pineiro/" }
+    },
+    "reading": {
+      "label": "What I'm Reading",
+      "title": "What I'm Reading",
+      "sub": "// ls ~/books",
+      "items": [
+        { "title": "Book one", "desc": "Placeholder — swap in your current reads in content.json." },
+        { "title": "Book two", "desc": "Placeholder." },
+        { "title": "Book three", "desc": "Placeholder." }
+      ]
+    },
+    "camera": {
+      "photos": [
+        { "src": "photos/scan-01.jpg", "cap": "Blue hour, streetcar windows" },
+        { "src": "photos/scan-02.jpg", "cap": "Harbor light, first cold snap" },
+        { "src": "photos/scan-03.jpg", "cap": "The long way home" },
+        { "src": "photos/scan-04.jpg", "cap": "Moss and mist, north trail" },
+        { "src": "photos/scan-05.jpg", "cap": "Kitchen table, last of the summer" },
+        { "src": "photos/scan-06.jpg", "cap": "City dusk from the fire escape" }
+      ],
+      "label": "Camera Roll",
+      "title": "Camera Roll",
+      "sub": "// open ~/photos",
+      "body": ["Film scans and photo sets coming soon.", "(Placeholder — point me at real shots when you have them.)"]
     }
   }
 }
