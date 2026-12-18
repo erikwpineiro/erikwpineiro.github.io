@@ -394,7 +394,12 @@ function bootError(msg) {
   document.title = content.meta.title;
   const md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute("content", content.meta.description);
-  $("#brand").textContent = content.meta.title.split("\u2014")[0].trim();
+  {
+    const name = content.meta.title.split("\u2014")[0].trim();
+    const slug = name.toLowerCase().replace(/\s+/g, "-");
+    $("#brand").innerHTML =
+      '<span class="prompt">~/</span>' + slug + '<span class="cursor"></span>';
+  }
 
   const navLinks = $("#nav-links");
   Object.keys(SECTIONS).forEach((id) => {
