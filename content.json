@@ -44,13 +44,13 @@
       "cta": { "label": "Connect on LinkedIn", "url": "https://www.linkedin.com/in/erik-pineiro/" }
     },
     "reading": {
-      "label": "What I'm Reading",
-      "title": "What I'm Reading",
+      "label": "Recent Reads",
+      "title": "Recent Reads",
       "sub": "// ls ~/books",
       "items": [
-        { "title": "Book one", "desc": "Placeholder — swap in your current reads in content.json." },
-        { "title": "Book two", "desc": "Placeholder." },
-        { "title": "Book three", "desc": "Placeholder." }
+        { "title": "Big Math - Steven Strogatz & Alex Townsend", "desc": "" },
+        { "title": "Piranesi - Susanna Clarke", "desc": "" },
+        { "title": "The Dispossessed - Ursula K. Le Guin", "desc": "" }
       ]
     },
     "camera": {
