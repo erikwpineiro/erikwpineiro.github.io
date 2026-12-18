@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Erik Pineiro",
-    "description": "Erik Pineiro — Technical Support Manager at 1Password. Step into the room."
+    "description": "Erik Pineiro — Technical Support Manager at 1Password."
   },
   "identity": { "name": "Erik Pineiro" },
   "sections": {
@@ -32,7 +32,7 @@
         {
           "when": "2016 — 2019",
           "title": "Information Technology Specialist · SQL Power",
-          "desc": "Where it began: hands-on IT operations and support at a data-integration company — the years that taught me how much a responsive, knowledgeable support team matters."
+          "desc": "Where it began: hands-on IT operations and support at a Fintech company — the years that taught me the foundations that brought me to where I am today."
         }
       ]
     },
