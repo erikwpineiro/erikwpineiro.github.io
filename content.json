@@ -61,7 +61,8 @@
         { "src": "photos/goldfinch-perched.jpg", "cap": "Goldfinch perched in a backyard" },
         { "src": "photos/tilework-portugal.jpg", "cap": "Intricate tilework from a castle in Lisbon, Portugal" },
         { "src": "photos/tram-lisbon.jpg", "cap": "Tram coming up the hill in Lisbon, Portugal" },
-        { "src": "photos/yak-in-stable.jpg", "cap": "A yak lying down in a stable" }
+        { "src": "photos/yak-in-stable.jpg", "cap": "A yak lying down in a stable" },
+        { "src": "photos/sparrow-on-fence.jpg", "cap": "Sparrow perched on a fence" }
       ],
       "label": "Camera Roll",
       "title": "Camera Roll",
