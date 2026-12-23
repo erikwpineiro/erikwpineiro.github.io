@@ -267,7 +267,7 @@ body::after {
 
 /* LCD glass region: percentages of the sprite box (design 184,252 844,747 / 1200x950). */
 #camroll-lcd {
-  position: absolute;
+  position: absolute; z-index: 1;
   left: 15.35%; top: 26.55%;
   width: 54.95%; height: 52.05%;
   border-radius: 1.2cqw;
@@ -285,8 +285,12 @@ body::after {
 }
 .camroll-ph.on { opacity: 1; }
 
+/* LCD overlays sit above the photo layers (which live at z 1–2) */
+#camroll-cap, #camroll-count { z-index: 5; }
+#camroll-exif { z-index: 6; }
+
 /* Power-on flash */
-#camroll-power { position: absolute; inset: 0; background: #e8ecf2; opacity: 0; pointer-events: none; }
+#camroll-power { position: absolute; inset: 0; z-index: 7; background: #e8ecf2; opacity: 0; pointer-events: none; }
 #camroll.booting #camroll-power { animation: lcd-boot 0.5s ease-out forwards; }
 @keyframes lcd-boot {
   0% { opacity: 0.9; } 30% { opacity: 0.25; } 55% { opacity: 0.55; } 100% { opacity: 0; }
@@ -294,7 +298,7 @@ body::after {
 
 /* Caption + counter, camera-OS style */
 #camroll-cap {
-  position: absolute; left: 4%; bottom: 5%;
+  position: absolute; left: 4%; bottom: 5%; z-index: 5;
   max-width: 70%;
   font-family: var(--mono); font-size: clamp(0.6rem, 1.4cqw, 0.95rem);
   color: rgba(240,234,224,0.92);
@@ -304,7 +308,7 @@ body::after {
 }
 #camroll.powered #camroll-cap { opacity: 1; }
 #camroll-count {
-  position: absolute; right: 4%; bottom: 5%;
+  position: absolute; right: 4%; bottom: 5%; z-index: 5;
   font-family: var(--mono); font-size: clamp(0.6rem, 1.4cqw, 0.95rem);
   color: var(--amber);
   background: rgba(10,10,14,0.55);
@@ -313,9 +317,88 @@ body::after {
 }
 #camroll.powered #camroll-count { opacity: 1; }
 
+/* ---- EXIF readout: brief camera-OSD flicker on each photo ---- */
+#camroll-exif {
+  position: absolute; left: 4%; top: 5%; z-index: 6;
+  font-family: var(--mono); font-size: clamp(0.55rem, 1.2cqw, 0.85rem);
+  letter-spacing: 0.04em;
+  color: var(--amber);
+  background: rgba(10,10,14,0.55);
+  padding: 0.3em 0.65em; border-radius: 8px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+#camroll-exif.flash { animation: exif-flash 1.5s ease-out forwards; }
+@keyframes exif-flash {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  11%  { opacity: 0.05; }
+  18%  { opacity: 1; }
+  30%  { opacity: 0.85; }
+  75%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+/* pinned via the physical INFO button — brighter, bordered, unmistakable */
+#camroll.exif-pin #camroll-exif {
+  opacity: 1; animation: none;
+  color: rgba(255, 214, 156, 1);
+  border: 1px solid rgba(255,190,110,0.45);
+  box-shadow: 0 0 1.2cqw rgba(255,170,80,0.2);
+  transition: opacity 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  #camroll-exif.flash { animation: none; opacity: 1; }
+}
+
+/* ---- Physical controls on the camera body ---- */
+.cam-ctl {
+  position: absolute; z-index: 4;
+  border: 0; padding: 0; margin: 0;
+  background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 1cqw;
+  color: transparent;
+  font-family: var(--mono); font-size: 1.6cqw; line-height: 1;
+  transition: color 0.25s ease, background 0.25s ease,
+              box-shadow 0.25s ease, transform 0.07s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Idle affordance: once the camera powers on, every live control is
+   visibly "lit" — a faint amber ring and glyph — so it reads as
+   pressable before any hover. Unlit painted details stay dark. */
+#camroll.powered .cam-ctl {
+  color: rgba(255, 205, 140, 0.38);
+  background: radial-gradient(ellipse at center, rgba(255,190,110,0.08) 0%, transparent 75%);
+  box-shadow: 0 0 0 0.1cqw rgba(255,190,110,0.22), 0 0 1cqw rgba(255,170,80,0.08);
+  text-shadow: 0 0 6px rgba(255,180,94,0.3);
+}
+/* The dial splits into left/right halves: prev on the left, next on the right */
+.cam-ctl.half { font-size: 2.4cqw; }
+.cam-ctl.half.prev { border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.cam-ctl.half.next { border-radius: 0 100% 100% 0 / 0 50% 50% 0; }
+.cam-ctl span { transform: translateY(-0.06em); }
+/* NOTE: these carry the #camroll prefix so they outrank the idle rule above. */
+#camroll .cam-ctl:hover, #camroll .cam-ctl:focus-visible {
+  color: rgba(255, 205, 140, 0.95);
+  background: radial-gradient(ellipse at center, rgba(255,190,110,0.18) 0%, transparent 72%);
+  box-shadow: 0 0 0 0.16cqw rgba(255,190,110,0.45), 0 0 2.4cqw rgba(255,170,80,0.3);
+  text-shadow: 0 0 10px rgba(255,180,94,0.9);
+  outline: none;
+}
+#camroll .cam-ctl:active {
+  transform: scale(0.93);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.38) 0%, transparent 75%);
+  box-shadow: inset 0 0.25cqw 1.1cqw rgba(0,0,0,0.55);
+}
+#camroll .cam-ctl[aria-pressed="true"] {
+  color: rgba(255, 205, 140, 0.85);
+  background: radial-gradient(ellipse at center, rgba(255,190,110,0.14) 0%, transparent 75%);
+  box-shadow: 0 0 0 0.14cqw rgba(255,190,110,0.4), 0 0 1.8cqw rgba(255,170,80,0.25);
+}
+
 /* Prev / next zones — big, but visually quiet until hover */
 #camroll-prev, #camroll-next {
-  position: absolute; top: 0; bottom: 0; width: 26%;
+  position: absolute; top: 0; bottom: 0; width: 26%; z-index: 8;
   border: 0; background: transparent; cursor: pointer;
   color: transparent; font-size: clamp(1.4rem, 4cqw, 2.6rem);
   font-family: var(--font); line-height: 1;

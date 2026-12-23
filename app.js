@@ -212,13 +212,32 @@ window.addEventListener("keydown", (e) => {
 const camRoll = {
   el: $("#camroll"),
   layers: [$("#camroll-photo"), $("#camroll-photo2")],  // double-buffered
-  cap: $("#camroll-cap"), count: $("#camroll-count"),
+  cap: $("#camroll-cap"), count: $("#camroll-count"), exif: $("#camroll-exif"),
   open: false, idx: 0, timers: [], touchX: null,
-  cache: Object.create(null), zTop: 1,
+  cache: Object.create(null),
 };
 const camRollList = () =>
   ((content && content.sections && content.sections.camera) || {}).photos || [];
 const pad3 = (n) => String(n + 1).padStart(3, "0");
+
+/* Deterministic fake EXIF per photo — same file always reads the same values. */
+const EXIF_F = ["f/1.8", "f/2.0", "f/2.8", "f/4.0", "f/5.6"];
+const EXIF_S = ["1/60", "1/125", "1/250", "1/500", "1/1000"];
+const EXIF_I = ["100", "200", "400", "800"];
+function exifFor(src) {
+  let h = 0;
+  for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
+  return EXIF_F[h % 5] + " \u00b7 " + EXIF_S[(h >>> 3) % 5] +
+         " \u00b7 ISO " + EXIF_I[(h >>> 6) % 4];
+}
+function exifFlash(src) {
+  const el = camRoll.exif;
+  el.textContent = exifFor(src);
+  el.classList.remove("flash");
+  void el.offsetWidth; /* restart the animation */
+  el.classList.add("flash");
+  if (reduced) camRoll.timers.push(setTimeout(() => el.classList.remove("flash"), 1600));
+}
 
 /* Double-buffered crossfade: the incoming photo fades in on top of the
    current one, so a slow load never blanks the screen. Everything is
@@ -244,13 +263,17 @@ function camRollShow(i) {
   const cap = typeof ph === "string" ? "" : (ph.cap || "");
   camRoll.cap.textContent = cap;
   camRoll.count.textContent = pad3(camRoll.idx) + " / " + pad3(list.length - 1);
+  exifFlash(src);
   const ready = () => {
     const [a, b] = camRoll.layers;             // whichever is NOT showing wins
     const incoming = a.classList.contains("on") ? b : a;
     const outgoing = incoming === a ? b : a;
     incoming.src = src;
     incoming.alt = cap || "Photo " + (camRoll.idx + 1) + " of " + list.length;
-    incoming.style.zIndex = String(++camRoll.zTop);
+    /* Two fixed z slots: the incoming layer always sits above the
+       outgoing one while it fades, and below the LCD overlays (z 5+). */
+    incoming.style.zIndex = "2";
+    outgoing.style.zIndex = "1";
     /* Fade in only after the pixels are actually decoded, so the
        crossfade never runs against a half-painted image. */
     const go = () => requestAnimationFrame(() => {
@@ -297,7 +320,8 @@ function closeCamRoll() {
   camRoll.open = false;
   camRoll.timers.forEach(clearTimeout); camRoll.timers = [];
   const el = camRoll.el;
-  el.classList.remove("powered", "booting");
+  el.classList.remove("powered", "booting", "exif-pin");
+  $("#ctl-info").setAttribute("aria-pressed", "false");
   camRoll.layers.forEach((l) => l.classList.remove("on"));
   el.classList.add("hiding");
   const done = () => { el.hidden = true; el.classList.remove("shown", "hiding"); };
@@ -309,6 +333,21 @@ $("#camroll-close").addEventListener("click", () => nav(null));
 $("#camroll-veil").addEventListener("click", () => nav(null));
 $("#camroll-prev").addEventListener("click", (e) => { e.stopPropagation(); camRollStep(-1); });
 $("#camroll-next").addEventListener("click", (e) => { e.stopPropagation(); camRollStep(1); });
+
+/* Physical controls on the camera body */
+$("#ctl-prev").addEventListener("click", (e) => { e.stopPropagation(); camRollStep(-1); });
+$("#ctl-next").addEventListener("click", (e) => { e.stopPropagation(); camRollStep(1); });
+$("#ctl-info").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const on = camRoll.el.classList.toggle("exif-pin");
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+  if (on && !camRoll.exif.textContent) {
+    const list = camRollList();
+    const ph = list[camRoll.idx];
+    if (ph) camRoll.exif.textContent = exifFor(typeof ph === "string" ? ph : ph.src);
+  }
+});
+$("#ctl-off").addEventListener("click", (e) => { e.stopPropagation(); nav(null); });
 camRoll.el.addEventListener("touchstart", (e) => {
   camRoll.touchX = e.touches[0].clientX;
 }, { passive: true });
